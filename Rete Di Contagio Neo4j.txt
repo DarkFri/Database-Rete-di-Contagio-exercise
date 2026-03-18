@@ -1,0 +1,30 @@
+CREATE
+  (mario:Persona {nome: "Mario", ruolo: "paziente zero"}),
+  (luca:Persona {nome: "Luca", ruolo: "impiegato"}),
+  (sara:Persona {nome: "Sara", ruolo: "impiegato"}),
+  (anna:Persona {nome: "Anna", ruolo: "manager"}),
+  (paolo:Persona {nome: "Paolo", ruolo: "impiegato"}),
+  (giulia:Persona {nome: "Giulia", ruolo: "manager"}),
+  (marco:Persona {nome: "Marco", ruolo: "esterno"}),
+
+  (mario)-[:HA_CONTAGIATO]->(luca),
+  (mario)-[:HA_CONTAGIATO]->(sara),
+  (luca)-[:HA_CONTAGIATO]->(anna),
+  (sara)-[:HA_CONTAGIATO]->(paolo),
+  (anna)-[:HA_CONTAGIATO]->(giulia),
+  (paolo)-[:HA_CONTAGIATO]->(marco);
+  
+  
+  Trova le persone contagiate direttamente da Mario.
+MATCH (Mario:Persona {nome: "Mario"})-[:HA_CONTAGIATO]->(contagiato)
+RETURN contagiato.nome, contagiato.ruolo ;
+
+
+Trova tutte le persone raggiunte dal contagio entro da Mario.
+MATCH (Mario:Persona {nome:"Mario"})-[:HA_CONTAGIATO*]->(persone_coinvolte)
+RETURN DISTINCT persone_coinvolte.nome, persone_coinvolte.ruolo;
+
+
+Trova tutte le persone raggiunte dal contagio entro da Mario, escludendo Mario stesso dal risultato.
+MATCH (mario:Persona {nome: "Mario"})-[:HA_CONTAGIATO*1..]->(raggiunto)
+RETURN raggiunto.nome, raggiunto.ruolo;
